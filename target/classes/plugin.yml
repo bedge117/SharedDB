@@ -1,0 +1,20 @@
+name: SharedDB
+version: 1.0.0
+main: com.c3smp.shareddb.SharedDB
+api-version: '1.21'
+author: cd3daddy
+description: Shared database and Redis connection pools with regional read/write split
+load: STARTUP
+loadbefore:
+  - BetterEnderChest
+
+commands:
+  shareddb:
+    description: SharedDB admin commands
+    usage: /shareddb <status|test|help>
+    permission: shareddb.admin
+
+permissions:
+  shareddb.admin:
+    description: Access to SharedDB admin commands
+    default: op
