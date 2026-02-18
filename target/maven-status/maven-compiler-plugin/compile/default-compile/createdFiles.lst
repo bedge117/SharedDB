@@ -1,6 +1,0 @@
-com\c3smp\shareddb\SharedDB.class
-com\c3smp\shareddb\SharedDBCommand.class
-com\c3smp\shareddb\CompatiblePreparedStatement.class
-com\c3smp\shareddb\RedisManager.class
-com\c3smp\shareddb\DatabaseManager.class
-com\c3smp\shareddb\RedisManager$1.class

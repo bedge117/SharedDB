@@ -1,25 +1,24 @@
 # SharedDB Configuration
-# Shared database and Redis connection pools with regional read/write split
+# Shared database and Redis connection pools with read/write split
 
 # Database configuration (MariaDB/MySQL) with read/write split
 database:
-  # Read connection - use local replica for fast reads
-  # Chicago servers: 10.10.0.1
-  # London servers: 127.0.0.1 (local replica)
+  # Read connection - point to your local replica for fast reads
+  # For single-server setups, use the same host for both read and write
   read:
     host: 127.0.0.1
     port: 3306
 
-  # Write connection - always points to primary for writes
+  # Write connection - point to your primary database for writes
   write:
-    host: 10.10.0.1
+    host: 127.0.0.1
     port: 3306
 
   # Shared credentials (same for both read and write)
   username: minecraft
   password: 'yourpassword'
   # Parameters are appended to JDBC URL - include ? at start
-  # tcpKeepAlive=true prevents intermediate routers from dropping idle connections (important for cross-region)
+  # tcpKeepAlive=true prevents routers from dropping idle connections (important for cross-region)
   parameters: '?autoReconnect=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8&tcpKeepAlive=true&socketTimeout=60000'
   pool:
     maximum-size: 20
@@ -31,21 +30,20 @@ database:
 
 # Redis configuration with read/write split
 redis:
-  # Password for Redis authentication (recommended for security)
-  # Leave empty only for local development without authentication
-  password: 'your-redis-password-here'
+  # Password for Redis authentication
+  # Leave empty for no authentication
+  password: ''
   timeout: 10000  # ms - connection timeout
 
-  # Read connection - use local replica for fast reads
-  # Chicago servers: 10.10.0.1
-  # London servers: 127.0.0.1 (local replica)
+  # Read connection - point to your local replica for fast reads
+  # For single-server setups, use the same host for both read and write
   read:
     host: 127.0.0.1
     port: 6379
 
-  # Write connection - always points to primary for writes and pub/sub
+  # Write connection - point to your primary Redis for writes and pub/sub
   write:
-    host: 10.10.0.1
+    host: 127.0.0.1
     port: 6379
 
   # Lettuce thread pool settings
